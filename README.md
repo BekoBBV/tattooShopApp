@@ -1,23 +1,74 @@
 # Blade & Brush — Tattoo Studio Booking Website
 
-A full-stack booking website for Blade & Brush, a fictional traditional Japanese tattoo studio in Sofia: artist portfolios, flash tattoos booked directly, custom pieces planned in a free consultation (idea, placement, size and reference photos) and then tattooed in sessions the artist reserves with a price and deposit, an 18+ check and a consent form, and a staff area for artists and the studio owner.
+A full-stack website for **Blade & Brush**, a (fictional) traditional Japanese tattoo studio in Sofia.
+Customers book a one-of-a-kind flash design or a free consultation for a custom piece, as a guest or with their own account; artists and the studio owner manage everything in a staff area.
 
-**Live site: [tattoo-studio-it2n.onrender.com](https://tattoo-studio-it2n.onrender.com)** (free hosting: after about 15 minutes without visitors it sleeps, so the first visit can take a minute).
+**Live:** https://tattoo-studio-it2n.onrender.com (free hosting: after about 15 minutes without visitors the first page takes about a minute to load)
+
+| Home | Booking: pick a time |
+|---|---|
+| ![Home page](docs/screenshots/home.jpg) | ![Booking, step 2: the time, with the booking summary](docs/screenshots/booking-time.png) |
+| **Artist: my calendar** | **Admin: all bookings** |
+| ![An artist's week in the calendar](docs/screenshots/artist-calendar.png) | ![All bookings (admin)](docs/screenshots/admin-bookings.png) |
+
+<details>
+<summary>More screenshots: flash sheet, an artist's page, aftercare, My account, phone, staff sign-in</summary>
+
+![The flash sheet: every design is tattooed once](docs/screenshots/flash.jpg)
+
+![An artist's page with their hanging scroll](docs/screenshots/artist-page.jpg)
+
+![Aftercare, day by day](docs/screenshots/aftercare.png)
+
+![My account: upcoming bookings](docs/screenshots/my-account.png)
+
+<img src="docs/screenshots/home-phone.jpg" alt="Home page on a phone" width="260"> <img src="docs/screenshots/staff-sign-in.png" alt="Staff sign-in" width="560">
+</details>
 
 > **Blade & Brush is a concept project, not a real studio.** The address, phone number, Instagram handles, artists, prices and reviews are made up; bookings are real in the app but no money moves, because deposits go through a built-in test payment page. The tattoo photos, the night painting and the flash drawings were found online as examples, and the artists' scroll pictures are AI-generated (see the site's [Image credits](https://tattoo-studio-it2n.onrender.com/credits) page).
 
-**Status: finished and online.** The project started from the code of [Fade Street](https://github.com/BekoBBV/berbershopp_app), a barbershop booking site, rebuilt for a tattoo studio: the sign-in, roles, users & rights, lists with search / sorting / paging, security, tests, CI and hosting setup carried over. The design is in [docs/design.md](docs/design.md), the server's API in [docs/api.md](docs/api.md) and the database in [docs/database.md](docs/database.md).
+The project started from the code of [Fade Street](https://github.com/BekoBBV/berbershopp_app), a barbershop booking site by the same author, rebuilt for a tattoo studio: the sign-in, roles, users & rights, lists with search / sorting / paging, security, tests, CI and hosting setup carried over.
 
-## Plan
+## Features
 
-| Phase | What | Status |
-|---|---|---|
-| 1 | Setup: this skeleton | Done |
-| 2 | Design: name, theme and every screen on desktop, tablet and phone, with a clickable Figma prototype ([docs/design.md](docs/design.md)) | Done |
-| 3 | Server: artists and styles, portfolios, flash designs, consultations, sessions of any length, deposits, consent; images on Cloudinary | Done |
-| 4 | Website: home, artist portfolios, flash gallery, both ways to book, My account | Done; tried with sample data and against the real server |
-| 5 | Artist and admin area: calendar, reserving sessions, deposits, flash and portfolio uploads | Done; every staff page tried against the real server |
-| 6 | Tests, docs, security pass, going live | Done; live on Render |
+**Customers**
+- Browse the flash sheet (filter by artist and size), the artists' pages with their portfolio, rates and reviews, aftercare, the studio's hours and the FAQ
+- **Book a flash design** in 4 steps: design → time → details → deposit. Every design is one of a kind: once it is booked it comes off the sheet. The €30 deposit is paid online within 15 minutes and taken off the price
+- **Plan a custom piece** in a free 30-minute consultation: pick an artist and a time, describe the idea, placement, size and colour, and add up to 5 reference photos. The artist then reserves the tattoo sessions with a price and a deposit, which the customer pays within 72 hours
+- A summary of the booking (design, artist, time, price, deposit, what is left to pay in the studio) beside the time and details steps
+- Get a booking code (e.g. `K7Q2-M9`) on screen and by email; a reminder 24 hours before the appointment
+- Find, pay and cancel a booking with **booking code + phone number**. Cancelling at least 48 hours ahead refunds the deposit, later the studio keeps it
+- Leave a review after a finished appointment (one per booking, shown after approval) and write to the studio through the contact form, with up to 5 photos
+- **Optional account**: sign up with name, phone, email, date of birth and password; the booking form then fills itself in and **My account** shows upcoming bookings, consultations (with the idea and photos) and past ones, where they can be paid, cancelled and reviewed. Customers can change their details and password or delete their account
+
+**Artists** (sign in at `/staff/sign-in`)
+- **My calendar**: their week or day, the details of each booking, *Done* / *No-show* once it has started, cancelling (the customer gets an email and the deposit back), and *Reserve time* for a session with a customer from their consultations
+- **My hours**: weekly hours, days off and special hours, and the break after each client (0 to 2 hours). Changing hours never cancels bookings: upcoming ones outside the new hours are listed as a warning
+- **My flash and work**: their designs (upload, edit, take off the sheet), portfolio photos and the signature piece on their scroll
+
+**Admin**
+- **Bookings**: every artist's bookings with filters, this week's numbers (booked, done, no-shows, cancelled, deposits taken, busiest artist), deposits paid in cash, correcting customer details
+- **Flash catalogue**, **Artists** (profiles, rates, Instagram, logins, switching an artist off), **Reviews** (approve / hide / delete) and **Messages** (the contact form, with photos; read / unread)
+- **Users & rights** (`/admin/users`): every login with its role (customer, artist, admin), searchable and filtered. The admin adds logins, changes roles, blocks / unblocks, sets new passwords and deletes logins; a change of role, artist or password signs that person out at once. The admin can't lock themselves out and there is always one active admin left
+- Logins last 12 hours. 5 wrong passwords block a username for 5 minutes, and 10 failed sign-ins block a visitor for 15 minutes
+
+**Lists** (every list view)
+- Search plus filters, sorting and paging, done by MongoDB the same way everywhere (`util/Paging.java` on the server, the same toolbar and `Pager` on the site)
+- Guests see the plain lists; signed-in visitors can search, sort and page them; staff get it on every staff list, and customers in My account
+
+**Polish**
+- Works on phones and tablets as well as desktops, and with the keyboard: skip link, visible focus, selected choices announced to screen readers, form errors linked to their fields
+- Forms check your input as you go (the same rules as the server) and every page has its own tab title and description
+- Runs without the server too (`npm run dev:mock`): the whole site on sample data in the browser, for trying it out and for the website's page tests
+
+**Rules the server enforces**
+- Times on a 30-minute grid, from 2 hours to 30 days ahead, within the artist's hours and with their break after each client
+- No double booking and no flash design booked twice, guaranteed by unique database indexes, even for simultaneous clicks
+- Customers must be 18 or older on the day of the appointment, and confirm the consent form (and the deposit policy) when booking
+- Max 2 upcoming bookings per phone number, and per customer account whatever phone numbers it uses; 5 wrong code/phone attempts → 15-minute block
+- Spam protection: max 3 reviews, 5 contact messages, 10 bookings and 5 new accounts per visitor per hour
+- Visitors are told apart by IP address; behind Render the address comes from Cloudflare's header, which visitors can't fake. Every page carries a Content-Security-Policy, so the browser runs only the site's own scripts, and every `/api` address is closed unless it is on a list
+- Privacy: customer details and reference photos are wiped from bookings 180 days after the appointment; contact messages are deleted after 90 days. Deleting an account removes the customer's name, email, phone and password
 
 ## Tech stack
 
@@ -27,9 +78,53 @@ A full-stack booking website for Blade & Brush, a fictional traditional Japanese
 | Backend | Java Spring Boot 4.1 (Web MVC, Data MongoDB, Security + JWT, Validation, Mail, Scheduling) (`server/`) |
 | Database | MongoDB Atlas |
 | Images | The sample pictures ship with the website; uploads go to Cloudinary |
-| API docs | Swagger UI (springdoc-openapi, local only), [docs/api.md](docs/api.md) and [docs/database.md](docs/database.md) |
+| Design | Figma Make prototype, then designs on Superdesign and a full [Figma design file](https://www.figma.com/design/DUYYjyej8cFLeuGVsY4EBW) (desktop, tablet and phone, clickable); decisions in [docs/design.md](docs/design.md) |
+| API docs | Swagger UI (springdoc-openapi, local only) and [docs/api.md](docs/api.md) |
+| Data model | [docs/database.md](docs/database.md): every collection with its fields, types, required fields and limits |
 | Tests & CI | JUnit + Spring Boot Test, Vitest, GitHub Actions |
 | Hosting | Docker image on Render (`Dockerfile`, `render.yaml`) |
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  subgraph Browser
+    Site["React site<br/>public pages + staff area"]
+  end
+  subgraph Server["Spring Boot (port 8080)"]
+    API["REST API /api/**<br/>public · /account · /staff (artist) · /admin"]
+    Sec["Security: JWT login,<br/>roles, rate limits"]
+    Pay["Test payment page<br/>(deposits)"]
+    Jobs["Scheduled jobs: deposit holds,<br/>reminders, privacy clean-up"]
+  end
+  DB[("MongoDB Atlas")]
+  Img["Cloudinary<br/>(uploaded pictures)"]
+  Mail["SMTP (e.g. Mailtrap)"]
+  Site -- "JSON over HTTP(S)" --> Sec --> API
+  Site -- "pay a deposit" --> Pay
+  API --> DB
+  Pay --> DB
+  Jobs --> DB
+  API --> Img
+  API -- "confirmation / cancellation" --> Mail
+  Jobs -- "reminder 24 h before" --> Mail
+```
+
+In development Vite serves the site on port 5173 and forwards `/api` to Spring Boot; in the one-app mode (and online) Spring Boot serves both.
+
+**Data (MongoDB collections)**
+
+| Collection | Holds | Links |
+|---|---|---|
+| `artists` | name, page address, style, bio, rates, signature piece, break after each client, weekly hours, days off and special hours, active | |
+| `flash` | name, size, time, price, drawing, on the sheet or not | → `artists` |
+| `works` | portfolio photos with a caption | → `artists` |
+| `bookings` | code, type (flash, consultation, session), status, time, price and deposit, customer details (wiped after 180 days), consultation idea and reference photos | → `artists`, `flash`, `users` (when booked with an account), the consultation a session follows |
+| `reviews` | name, 1–5 stars, text, approved, date | → `artists`, `bookings` (one review per booking) |
+| `messages` | contact form: name, email or phone, text, photos, read, date (deleted after 90 days) | |
+| `users` | every login: username (customers: their email), BCrypt password hash, role (ADMIN / ARTIST / USER), active, customer details, sign-in stats | → `artists` (one login per artist) |
+
+Double booking is impossible at database level: every booking stores the 30-minute steps it takes, and a unique index on *(artist, step)* covers the bookings that hold their time. A second unique index lets each flash design be claimed by one booking only.
 
 ## Run it locally
 
@@ -99,12 +194,7 @@ Everything works on it: booking, paying, cancelling, reviews, account changes, a
 
 ### Sign in to the staff area
 
-Staff sign in at **/staff/sign-in** (*Staff sign-in* at the bottom of every page):
-
-- **Artists** get *My calendar* (their week or day, the details of each booking, Done / No-show, cancelling, and *Reserve time* for a session with a customer from their consultations), *My hours* (weekly hours, days off and special hours, the break after each client) and *My flash and work* (their designs, the on-sheet switch, portfolio photos, the signature piece on their scroll).
-- **The admin** gets *Bookings* (every artist's bookings with filters, this week's numbers, cash deposits, editing customer details), *Flash catalogue*, *Artists* (profiles, rates, logins, switching artists off), *Reviews* (what shows on the site), *Messages* (the contact form) and *Users* (blocking, new passwords, staff logins).
-
-These logins work against the real server:
+Go to **/staff/sign-in** (*Staff sign-in* at the bottom of every page). Artists land on *My calendar*, the admin on *Bookings* (see *Features* above). These logins work against the real server:
 
 | Who | Username | Password |
 |---|---|---|
@@ -199,6 +289,7 @@ docs/design.md          the design: colours, type, rules, screens, and every cha
 docs/api.md             the API reference (every endpoint, type and error code)
 docs/database.md        the collections, their fields and rules
 docs/figma-make-prompt… the first design brief (kept as a record; the site has moved on since)
+docs/screenshots/       the pictures in this README (taken from the sample-data mode)
 start.bat               Windows: build the site, start the app, open the browser
 reset-demo.bat          Windows: the same with fresh demo data
 Dockerfile, render.yaml hosting: one image with site + server, and the Render setup
