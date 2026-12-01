@@ -2,7 +2,7 @@ import { ImagePlus, Plus } from "lucide-react"
 import { useState, type FormEvent } from "react"
 import { FlashDialog } from "../../components/FlashDialog"
 import { Lightbox } from "../../components/Lightbox"
-import { ConfirmDialog, StaffHeader, StaffState, StaffSwitch, StatusLine } from "../../components/StaffUi"
+import { ConfirmDialog, FlashSheetSwitch, StaffHeader, StaffState, StatusLine } from "../../components/StaffUi"
 import { Dialog, FormError } from "../../components/Studio"
 import { euros, hours, size } from "../../lib/format"
 import { json, multipart, PICTURE_TYPES, pictureProblem, staffApi, usePreviewUrls, useStaff } from "../../lib/staff"
@@ -89,8 +89,7 @@ export default function StaffFlash() {
                 )}
               </div>
               <div className="flash-row-actions">
-                <StaffSwitch label="Available" hiddenLabel={`${f.name} on the flash sheet`} checked={f.available}
-                  onChange={(on) => setAvailable(f, on)} />
+                <FlashSheetSwitch flash={f} onChange={(on) => setAvailable(f, on)} />
                 <button className="staff-text-button" type="button" aria-label={`Edit ${f.name}`} onClick={() => setEditing(f)}>
                   Edit
                 </button>

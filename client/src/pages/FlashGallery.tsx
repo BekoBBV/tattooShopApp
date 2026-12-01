@@ -1,4 +1,4 @@
-import { Fragment, useSyncExternalStore } from "react"
+import { Fragment, useSyncExternalStore, type CSSProperties } from "react"
 import { Link, useSearchParams } from "react-router"
 import { PageIntro } from "../components/Layout"
 import { TattooMachine } from "../components/TattooMachine"
@@ -122,7 +122,7 @@ export default function FlashGallery() {
           </div>
         ) : (
           sheet.data && (
-            <div className="flash-sheet">
+            <div className={`flash-sheet${shown.length < 4 ? " is-few" : ""}`} style={{ "--sheet-cols": shown.length } as CSSProperties}>
               <span className="sheet-pin is-left" aria-hidden="true"></span>
               <span className="sheet-pin is-right" aria-hidden="true"></span>
               <h2 className="visually-hidden">{artist ? `Flash by ${artist.name}` : "All flash designs"}</h2>

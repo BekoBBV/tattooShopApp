@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate } from "react-router"
 import { clearSession } from "../lib/api"
 import { useStaff } from "../lib/staff"
+import type { AdminFlash } from "../lib/types"
 import { errorText } from "../lib/useLoad"
 import { Dialog, FormError } from "./Studio"
 
@@ -110,6 +111,24 @@ export function StaffSwitch({
       </span>
       <strong aria-hidden={hiddenLabel ? true : undefined}>{label}</strong>
     </label>
+  )
+}
+
+/**
+ * A flash design's on-the-sheet switch. While the design is held or booked it is off the sheet anyway, so
+ * the switch then says what it decides: whether the design comes back if that booking is cancelled.
+ * A tattooed design never comes back, so it has no switch.
+ */
+export function FlashSheetSwitch({ flash, onChange }: { flash: AdminFlash; onChange: (available: boolean) => void }) {
+  if (flash.state === "TATTOOED") return null
+  const booked = flash.state === "HELD" || flash.state === "BOOKED"
+  return (
+    <StaffSwitch
+      label={booked ? "Back on the sheet if cancelled" : "Available"}
+      hiddenLabel={booked ? `${flash.name} back on the flash sheet if the booking is cancelled` : `${flash.name} on the flash sheet`}
+      checked={flash.available}
+      onChange={onChange}
+    />
   )
 }
 

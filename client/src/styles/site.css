@@ -727,3 +727,53 @@ h1, h2, h3 { text-wrap: balance; }
   body::before { display: none; }
 }
 .flash-frame, .flash-choice-thumb { isolation: isolate; }
+
+/* ===== Final design check (December 2026) ===== */
+
+/* A flash sheet with fewer designs than a full row (an artist with two designs, or a narrow filter)
+   is only as wide as its cards, instead of a wide board that is mostly empty paper. Phones keep one
+   card per row across the full width. */
+@media (min-width: 768px) {
+  .flash-sheet.is-few { width: fit-content; max-width: 100%; }
+  .flash-sheet.is-few .gallery-grid, .flash-sheet.is-few .artist-flash-row {
+    grid-template-columns: repeat(var(--sheet-cols), minmax(0, 250px)); }
+}
+
+/* An artist's page: About and Rates start level with the top of the scroll (not centred halfway down
+   it) and the text runs a little wider, so the right half of the page isn't left empty */
+@media (min-width: 768px) {
+  .artist-hero { align-items: start; }
+  .artist-hero > div:not(.hanging-scroll) { padding-top: 40px; }
+  .artist-hero > div > p { max-width: 64ch; }
+}
+
+/* My calendar on phones: the days are one list, so a day without bookings is a single short row
+   instead of a box as tall as the busiest day */
+@media (max-width: 767px) {
+  .calendar-grid { grid-auto-rows: auto; }
+  .calendar-day { display: block; grid-row: auto; }
+  .calendar-day.is-empty header { border-bottom: 0; }
+  .calendar-day.is-empty > div { padding-top: 0; }
+  .calendar-day.is-empty .calendar-free { margin-top: 0; }
+}
+
+/* Write to the studio: a little space before the "First tattoo?" line */
+.contact-faq-link { margin-top: 12px; }
+
+@media (max-width: 767px) {
+  /* My account's section menu scrolls sideways: the last item no longer touches the screen's edge,
+     and a fade shows there is more */
+  .account-section-nav::after { content: ""; flex: 0 0 24px; }
+  .account-section-nav { mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
+
+  /* The status stamps on account cards stay inside the card's inner frame */
+  .account-card-topline { flex-wrap: wrap; align-items: flex-start; }
+  .account-card-topline .stamp { font-size: 14px; padding: 0 8px; margin-right: 4px; transform: rotate(-2deg); }
+
+  /* Nothing under 14px on phones */
+  .compact-concept-note, .night-stamp { font-size: 14px; }
+
+  /* Tap areas at least 44px: the staff text buttons (Edit, Remove, Call...) and the staff area's logo */
+  .staff-text-button, .staff-portfolio-grid .staff-text-button { min-height: 44px; min-width: 44px; }
+  .staff-home-link { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+}

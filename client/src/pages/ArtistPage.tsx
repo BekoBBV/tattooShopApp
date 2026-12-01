@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, type CSSProperties } from "react"
 import { Link, useParams } from "react-router"
 import { PageIntro, SectionRule } from "../components/Layout"
 import { Lightbox } from "../components/Lightbox"
@@ -87,7 +87,8 @@ export default function ArtistPage() {
             instead.
           </p>
         ) : (
-          <div className="flash-sheet">
+          <div className={`flash-sheet${(sheet.data?.length ?? 4) < 4 ? " is-few" : ""}`}
+            style={{ "--sheet-cols": sheet.data?.length ?? 4 } as CSSProperties}>
             <span className="sheet-pin is-left" aria-hidden="true"></span>
             <span className="sheet-pin is-right" aria-hidden="true"></span>
             <div className="artist-flash-row">

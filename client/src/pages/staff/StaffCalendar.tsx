@@ -108,13 +108,13 @@ export default function StaffCalendar() {
             const hours = hoursOn(schedule.data, date)
             const own = all.filter((b) => b.date === date)
             return (
-              <section key={date} className={`calendar-day${date === today ? " is-today" : ""}`} aria-label={longDate(date)}>
+              <section key={date} className={`calendar-day${date === today ? " is-today" : ""}${!hours.off && own.length === 0 ? " is-empty" : ""}`} aria-label={longDate(date)}>
                 <header>
                   <strong>
                     {DAY_NAMES[weekdayOf(date)]} {Number(date.slice(8))}
                     {date === today && <span className="visually-hidden"> (today)</span>}
                   </strong>
-                  <span>{hours.off ? "Day off" : hours.text}</span>
+                  <span>{hours.off ? "Day off" : !hours.open && own.length > 0 ? "Closed to online booking" : hours.text}</span>
                 </header>
                 <div>
                   {hours.off && (

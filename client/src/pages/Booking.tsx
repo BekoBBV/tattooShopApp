@@ -79,6 +79,7 @@ export function BookChoose() {
       <StepBar current={1} withDeposit={draft.kind !== "consultation"} />
       <div className="wrap booking-body">
         <FormError>{problem}</FormError>
+        <h2 className="visually-hidden">What to book</h2>
         <div className="choice-grid">
           <section className={`slip choice-card on-paper${draft.kind === "flash" ? " is-selected" : ""}`} aria-label="A flash design">
             <label className={`choice-radio${draft.kind === "flash" ? " is-selected" : ""}`}>

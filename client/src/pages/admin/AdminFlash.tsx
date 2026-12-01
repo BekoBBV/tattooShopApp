@@ -1,7 +1,7 @@
 import { Plus } from "lucide-react"
 import { useState } from "react"
 import { FlashDialog } from "../../components/FlashDialog"
-import { Pager, StaffHeader, StaffState, StaffSwitch, StatusLine } from "../../components/StaffUi"
+import { FlashSheetSwitch, Pager, StaffHeader, StaffState, StatusLine } from "../../components/StaffUi"
 import { euros, size } from "../../lib/format"
 import { json, staffApi, useStaff } from "../../lib/staff"
 import { flashStateLabel } from "../../lib/staffText"
@@ -77,6 +77,7 @@ export default function AdminFlash() {
       </div>
       <StaffState loading={flash.loading && !flash.data} error={flash.error} onRetry={flash.reload}
         empty={flash.data && items.length === 0 && "No designs match."} />
+      <h2 className="visually-hidden">Designs</h2>
       <div className="admin-flash-grid">
         {items.map((f) => (
           <article key={f.id}>
@@ -94,7 +95,7 @@ export default function AdminFlash() {
               )}
             </div>
             <div className="card-actions">
-              <StaffSwitch label="Available" hiddenLabel={`${f.name} on the flash sheet`} checked={f.available} onChange={(on) => toggle(f, on)} />
+              <FlashSheetSwitch flash={f} onChange={(on) => toggle(f, on)} />
               <button className="staff-text-button" type="button" aria-label={`Edit ${f.name}`} onClick={() => setEditing(f)}>
                 Edit
               </button>

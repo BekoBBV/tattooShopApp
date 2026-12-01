@@ -229,6 +229,16 @@ Deliberate differences from the drawings:
 - **The studio scroll only on Aftercare:** the home page and Flash dropped it (Flash has the tattoo machine again); Aftercare kept it in place of the lantern, which reads better beside a care guide.
 - **Smaller fixes:** nine sample reviews of two or three sentences (three per artist), booking opens on the first day with three or more free times, an artist's four photos fill one row, headings never leave one word alone, "colours", the footer's Instagram link on one line, a full tap height for the notice's link, and the admin's date filter typed as dd.mm.yyyy.
 
+## Final design check (December 2026)
+
+Every page measured at 1440, 834 and 390px (sideways overflow, text size, tap size, contrast, alt text, heading order), then looked over:
+
+- **Flash sheets fit their designs:** with fewer designs than a full row (an artist with two, or a narrow filter) the sheet is only as wide as its cards instead of a mostly empty board. Phones keep one card per row.
+- **An artist's page:** About and Rates start level with the top of the scroll, and the text runs a little wider.
+- **My calendar on phones:** a day without bookings is one short row (the week went from about 1,800 to 1,400px). A day the artist doesn't work but has a reserved session on says "Closed to online booking" instead of "Closed".
+- **Booked flash designs:** the switch says "Back on the sheet if cancelled" while a design is held or booked (that is what it decides then), and a tattooed design has no switch.
+- **Phones:** My account's section menu ends with a fade instead of touching the screen's edge; the status stamps stay inside their cards; nothing is under 14px; the staff text buttons (Edit, Remove, Call...) and the staff area's logo are at least 44px; the booking choice and the admin's flash list have the missing level-2 heading (hidden, for screen readers). "Write to the studio" has a little space before its "First tattoo?" line.
+
 ## Sample content and what's left
 
 - **Live:** the site runs on Render at https://tattoo-studio-it2n.onrender.com (see the README for how it is set up).
