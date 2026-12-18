@@ -1,7 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from "react"
 import { euros, longDate } from "../lib/format"
 import { json, staffApi } from "../lib/staff"
-import { aboutRows, bookingTitle, canCancel, canMarkOutcome, depositStamp, statusLabel, typeLabel } from "../lib/staffText"
+import { aboutRows, bookingTitle, canCancel, canMarkOutcome, depositStamp, mailtoHref, statusLabel, typeLabel } from "../lib/staffText"
 import type { BookingStatus, StaffBooking } from "../lib/types"
 import { limits } from "../lib/limits"
 import { errorText } from "../lib/useLoad"
@@ -64,7 +64,7 @@ export function StaffBookingPanel({ booking: b, admin, onClose, onChanged, onRes
   else {
     rows.push(["Customer", b.customerName ?? ""])
     if (b.phone) rows.push(["Phone", <a key="phone" href={`tel:${b.phone.replace(/[^+\d]/g, "")}`}>{b.phone}</a>])
-    if (b.email) rows.push(["Email", <a key="email" href={`mailto:${b.email}`}>{b.email}</a>])
+    if (b.email) rows.push(["Email", <a key="email" href={mailtoHref(b.email)}>{b.email}</a>])
   }
   for (const row of aboutRows(b)) rows.push(row)
   if (b.price !== null) rows.push(["Price", euros(b.price)])

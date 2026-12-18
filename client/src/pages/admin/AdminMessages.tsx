@@ -3,14 +3,14 @@ import { Lightbox } from "../../components/Lightbox"
 import { ConfirmDialog, Pager, StaffHeader, StaffState, StatusLine } from "../../components/StaffUi"
 import { limits } from "../../lib/limits"
 import { json, staffApi, useStaff } from "../../lib/staff"
-import { ordinal, whenAt } from "../../lib/staffText"
+import { mailtoHref, ordinal, whenAt } from "../../lib/staffText"
 import type { Message, Page } from "../../lib/types"
 import { errorText, useLoad } from "../../lib/useLoad"
 import { usePageTitle } from "../../lib/usePageTitle"
 
 /** How to answer: an email link for an address, a phone link for a number. */
 function replyLink(contact: string) {
-  if (contact.includes("@")) return { href: `mailto:${contact}`, label: "Reply by email" }
+  if (contact.includes("@")) return { href: mailtoHref(contact), label: "Reply by email" }
   const digits = contact.replace(/[^+\d]/g, "")
   return digits.length >= 6 ? { href: `tel:${digits}`, label: "Call" } : null
 }

@@ -126,3 +126,9 @@ export function whenAt(iso: string | null, now = new Date()) {
 
 /** "1st", "2nd", "3rd", "4th" … */
 export const ordinal = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] ?? "th"}`
+
+/**
+ * An email link for an address a visitor typed. The address is encoded, so text such as
+ * "me@x.com?cc=…&body=…" can't add copies, a subject or a message to the studio's reply.
+ */
+export const mailtoHref = (address: string) => `mailto:${encodeURIComponent(address.trim()).replace(/%40/g, "@")}`
